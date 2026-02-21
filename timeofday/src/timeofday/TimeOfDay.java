@@ -9,17 +9,20 @@ package timeofday;
  * @invar | 0 <= getMinutes() && getMinutes() <= 59
  */
 public class TimeOfDay {
-	
+	// representatieinvarianten schrijven want niet alle rauwe zijn geldig
 	/**
 	 * @invar | 0<= hours && hours <= 23
 	 * @invar | 0 <=  minutes && minutes <= 59
 	 */
+	// de rauwe concretetoestandruimte definiëren
 	private int hours; 
 	private int minutes; 
 	
-	public int getHours() {return hours;}
+	public int getHours() 
+	{return hours;}
 	
-	public int getMinutes() {return minutes;}
+	public int getMinutes() 
+	{return minutes;}
 	/**
 	 * Initialiseert het object met het gegeven aantal uren en minuten
 	 * 
