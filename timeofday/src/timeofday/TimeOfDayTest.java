@@ -19,9 +19,11 @@ class TimeOfDayTest {
 		
 		
 	}
+	
+	@Test
 	void testSetMinutes() {
 		myTimeOfDay.setMinutes(30); 
 		assertEquals(16, myTimeOfDay.getHours()); 
-		assertEquals(30, myTimeOfDat.getMinutes());
+		assertEquals(30, myTimeOfDay.getMinutes());
 	}
 }

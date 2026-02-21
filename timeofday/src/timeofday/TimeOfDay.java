@@ -11,15 +11,14 @@ package timeofday;
 public class TimeOfDay {
 	
 	/**
-	 * @invar | 0<= hours && hours <= 23
-	 * @invar | 0 <=  minutes && minutes <= 59
+	 * @invar | 0 <= minutesSinceMidnight
+	 * @invar | minutesSinceMidnight  < 24 * 60
 	 */
-	private int hours; 
-	private int minutes; 
+	private int minutesSinceMidnight;
 	
-	public int getHours() {return hours;}
+	public int getHours() {return minutesSinceMidnight / 60 ;}
 	
-	public int getMinutes() {return minutes;}
+	public int getMinutes() {return minutesSinceMidnight % 60;}
 	/**
 	 * Initialiseert het object met het gegeven aantal uren en minuten
 	 * 
@@ -37,8 +36,7 @@ public class TimeOfDay {
 		if (minutes < 0 || 59 <  minutes)
 			throw new IllegalArgumentException("'minutes' is out of range"); 
 		
-		this.hours = hours; 
-		this.minutes = minutes;
+		minutesSinceMidnight = hours * 60 + minutes; 
 	}
 	/**
 	 * Stelt de uren in op het gegeven aantal.
@@ -49,7 +47,7 @@ public class TimeOfDay {
 	 * @post | getMinutes() == old(getMinutes())
 	 */
 	public void setHours(int hours) {
-		this.hours = hours;
+		minutesSinceMidnight = hours * 60 + minutesSinceMidnight % 60;
 	}
 		
 	/**
@@ -61,7 +59,7 @@ public class TimeOfDay {
 	 * @post | getMinutes() == minutes
 	 */
 	public void setMinutes(int minutes) {
-		this.minutes = minutes;
+		minutesSinceMidnight = minutesSinceMidnight / 60 * 60 + minutes;
 	}
 	
 }
